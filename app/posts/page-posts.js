@@ -1,10 +1,23 @@
 import React from 'react';
-import Nav
+import CreatePost from '../components/CreatePost';
+import { collection, getDocs } from 'firebase/firestore';
+import { db } from '../../firebase';
 
-function Page() {
+async function Page() {
+
+const posts = await getDocs(collection(db, 'posts'));
+
   return (
     <div>
-      Posts page
+      <div>
+      <CreatePost />
+    </div>
+
+    <ul>
+      {posts.docs.map(post => (
+        <li key={post.id}>{post.data().title}</li>
+      ))}
+    </ul>
     </div>
   );
 }
